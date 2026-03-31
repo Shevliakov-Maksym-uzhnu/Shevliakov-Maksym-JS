@@ -1,21 +1,25 @@
-// Головна сторінка вашого проекту
-// Замініть назви та тексти на відповідні вашій темі!
+import MenuCard from "@/components/MenuCard";
+// Дані для популярних позицій
+const popularItems = [
+  { id: 1, name: "Зоологічний музей", description: "Захоплююча екскурсія у Зоологічному музеї УжНУ.", price: 300, emoji:"🦔", category: "Екскурсія", available: true },
+  { id: 2, name: "Центр дронів", description: "Відкриєте для себе нові технології розробки дронів.", price: 500, emoji:"🚁", category: "Екскурсія", available: true },
+  { id: 3, name: "Кіберполігон", description: "Дізнаєтеся як проходять навчання із захисту у кіберпросторі.", price: 1000, emoji:"👨‍💻", category: "Екскурсія", available: true }
+];
 
 export default function Home() {
   return (
     <div className="min-h-screen">
-      {/* Hero секція */}
-      <section className="bg-gradient-to-r from-amber-600 to-amber-800 text-white py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-5xl font-bold mb-4">
-            Музей/екскурсії
-          </h1>
-          <p className="text-xl mb-8 opacity-90">
-            Система музею для замовлення екскурсій. Адміністратор керує турами (екскурсіями), відвідувач може переглядати тури та замовляти квитки.
-          </p>
-          <button className="bg-white text-amber-600 px-8 py-3 rounded-lg font-semibold hover:bg-amber-100 transition">
-            Розпочати
-          </button>
+      {/* Популярні секції */}
+      <section className="py-16 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">
+            Популярні пропозиції
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {popularItems.map(item => (
+              <MenuCard key={item.id} {...item} />
+            ))}
+          </div>
         </div>
       </section>
 
@@ -56,15 +60,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* Футер */}
-      <footer className="bg-gray-800 text-white py-8">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-gray-400">
-            © 2025 Шевляков Максим | Курс "Основи обробки та передачі інформації"
-          </p>
-        </div>
-      </footer>
     </div>
   )
 }
