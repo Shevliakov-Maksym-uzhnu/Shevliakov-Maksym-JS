@@ -14,7 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Museum tours",
+  title: {
+    default: "Museum tours",
+    template: "%s | Museum tours",
+  },
   description: "Museum tours project",
 };
 

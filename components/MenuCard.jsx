@@ -1,5 +1,7 @@
+import Link from "next/link";
+
 // Компонент картки товару з props
-export default function MenuCard({ name, description, price, emoji, category, available = true }) {
+export default function MenuCard({ id, name, description, price, emoji, category, available = true }) {
     return (
         <div className={`bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition ${!available ? 'opacity-60' : ''}`}>
             <div className="h-32 bg-amber-100 flex items-center justify-center">
@@ -21,7 +23,17 @@ export default function MenuCard({ name, description, price, emoji, category, av
                 <p className="text-gray-600 text-sm mb-3">{description}</p>
                 <div className="flex justify-between items-center">
                     <span className="text-amber-700 font-bold text-lg">{price} грн</span>
-                    <span className="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded">{category}</span>
+                    <div className="flex items-center gap-2">
+                        <span className="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded">{category}</span>
+                        {id && (
+                            <Link
+                                href={`/menu/${id}`}
+                                className="text-xs text-amber-700 hover:text-amber-900 font-medium"
+                            >
+                                Детальніше &rarr;
+                            </Link>
+                        )}
+                    </div>
                 </div>
             </div>
         </div>

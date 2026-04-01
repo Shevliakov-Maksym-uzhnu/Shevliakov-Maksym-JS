@@ -1,23 +1,9 @@
 'use client'
 import { useState } from 'react'
 import MenuCard from './MenuCard'
+import { tours, getCategories } from '@/lib/tours'
 
-// Дані меню (адаптуйте під свою тему!)
-const menuItems = [
-    { id: 1, name: "Зоологічний музей", description: "Захоплююча екскурсія у Зоологічному музеї УжНУ.", price: 300, emoji: "🦔", category: "Екскурсія", available: true },
-    { id: 2, name: "Центр дронів", description: "Відкриєте для себе нові технології розробки дронів.", price: 500, emoji: "🚁", category: "Екскурсія", available: true },
-    { id: 3, name: "Кіберполігон", description: "Дізнаєтеся як проходять навчання із захисту у кіберпросторі.", price: 1000, emoji: "👨‍💻", category: "Екскурсія", available: true },
-    { id: 4, name: "Астрономічна обсерваторія", description: "Спостереження за зірками та планетами уночі.", price: 400, emoji: "🌌", category: "Екскурсія", available: false },
-    { id: 5, name: "Винний підвал", description: "Дегустація закарпатських вин у старовинному підвалі.", price: 600, emoji: "🍷", category: "Дегустація", available: true },
-    { id: 6, name: "Музей народної архітектури", description: "Занурення у традиції та побут закарпатців.", price: 350, emoji: "🏡", category: "Екскурсія", available: true },
-    { id: 7, name: "Лабораторія робототехніки", description: "Познайомитеся з сучасними роботами та їх можливостями.", price: 800, emoji: "🤖", category: "Екскурсія", available: false },
-    { id: 8, name: "Карпатський еко-парк", description: "Прогулянка серед дикої природи та рідкісних тварин.", price: 450, emoji: "🌲", category: "Екскурсія", available: true },
-    { id: 9, name: "Музей історії міста", description: "Дізнаєтеся про минуле Ужгорода та його легенди.", price: 300, emoji: "📜", category: "Екскурсія", available: true },
-    { id: 10, name: "VR-центр", description: "Занурення у віртуальні світи та інтерактивні ігри.", price: 700, emoji: "🎮", category: "Гра", available: true }
-]
-
-// Категорії для фільтрів
-const categories = ["Всі", ...new Set(menuItems.map(item => item.category))]
+const categories = getCategories()
 
 export default function MenuFilter() {
     // Стан для пошуку та фільтрації
@@ -26,7 +12,7 @@ export default function MenuFilter() {
     const [showAvailableOnly, setShowAvailableOnly] = useState(false)
 
     // Логіка фільтрації
-    const filteredItems = menuItems.filter(item => {
+    const filteredItems = tours.filter(item => {
         const matchesSearch = item.name.toLowerCase().includes(search.toLowerCase())
         const matchesCategory = activeCategory === 'Всі' || item.category === activeCategory
         const matchesAvailability = !showAvailableOnly || item.available
@@ -73,7 +59,7 @@ export default function MenuFilter() {
 
             {/* Кількість */}
             <p className="text-sm text-gray-500 mb-4">
-                Знайдено: {filteredItems.length} з {menuItems.length}
+                Знайдено: {filteredItems.length} з {tours.length}
             </p>
 
             {/* Картки або повідомлення */}
