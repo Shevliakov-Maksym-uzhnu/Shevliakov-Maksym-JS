@@ -9,12 +9,12 @@ export default function ToursListPage() {
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Напої</h1>
+        <h1 className="text-3xl font-bold text-gray-900">Екскурсії</h1>
         <Link
           href="/dashboard/tours/new"
           className="bg-amber-700 text-white px-6 py-2 rounded hover:bg-amber-800 transition"
         >
-          + Додати напій
+          + Додати екскурсію
         </Link>
       </div>
 
