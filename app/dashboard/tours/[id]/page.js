@@ -5,6 +5,7 @@ import { getTourById } from "@/lib/tours";
 import TourActions from "@/components/TourActions";  // ← новий імпорт
 
 export default async function TourDetailPage({ params }) {
+  await new Promise(resolve => setTimeout(resolve, 1000)); // ← add this line
   const { id } = await params;
   const tour = getTourById(id);
   if (!tour) notFound();

@@ -1,11 +1,12 @@
+// app/dashboard/tours/page.js
 import Link from "next/link";
 import { tours } from "@/lib/tours";
 
-export const metadata = {
-  title: "Управління турами",
-};
+export const metadata = { title: "Управління турами" };
 
-export default function ToursListPage() {
+export default async function ToursListPage() {
+  await new Promise(resolve => setTimeout(resolve, 1000)); // ← artificial delay
+
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
@@ -17,7 +18,6 @@ export default function ToursListPage() {
           + Додати екскурсію
         </Link>
       </div>
-
       <div className="bg-white rounded-lg shadow overflow-hidden">
         <table className="w-full">
           <thead className="bg-gray-50">
@@ -41,17 +41,12 @@ export default function ToursListPage() {
                 <td className="px-6 py-4 text-gray-700">{tour.category}</td>
                 <td className="px-6 py-4 text-gray-700">{tour.price} грн</td>
                 <td className="px-6 py-4">
-                  {tour.available ? (
-                    <span className="text-xs px-2 py-1 rounded bg-green-100 text-green-700">В наявності</span>
-                  ) : (
-                    <span className="text-xs px-2 py-1 rounded bg-red-100 text-red-700">Немає</span>
-                  )}
+                  {tour.available
+                    ? <span className="text-xs px-2 py-1 rounded bg-green-100 text-green-700">В наявності</span>
+                    : <span className="text-xs px-2 py-1 rounded bg-red-100 text-red-700">Немає</span>}
                 </td>
                 <td className="px-6 py-4">
-                  <Link
-                    href={`/dashboard/tours/${tour.id}`}
-                    className="text-amber-700 hover:underline"
-                  >
+                  <Link href={`/dashboard/tours/${tour.id}`} className="text-amber-700 hover:underline">
                     Переглянути
                   </Link>
                 </td>
