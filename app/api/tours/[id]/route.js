@@ -1,68 +1,59 @@
 // app/api/tours/[id]/route.js
-import { NextResponse } from 'next/server'
-import { getTourById, updateTour, deleteTour } from '@/lib/tours'
+import dbConnect from '@/lib/db'
+import Tour from '@/lib/models/Tour'
 
 // GET /api/tours/[id]
 export async function GET(request, { params }) {
+    await dbConnect()
     const { id } = await params
-    const tour = getTourById(id)
 
-    if (!tour) {
-        return NextResponse.json(
-            { error: 'Екскурсію не знайдено' },
-            { status: 404 }
-        )
+    try {
+        const tour = await Tour.findById(id)
+        if (!tour) {
+            return Response.json({ error: 'Екскурсію не знайдено' }, { status: 404 })
+        }
+        return Response.json(tour)
+    } catch (error) {
+        return Response.json({ error: 'Невалідний ID' }, { status: 400 })
     }
-
-    return NextResponse.json(tour)
 }
 
-// PUT /api/tours/[id] — оновлення екскурсії
+// PUT /api/tours/[id]
 export async function PUT(request, { params }) {
+    await dbConnect()
     const { id } = await params
 
     try {
         const body = await request.json()
-
-        if (!body.name || !body.category || !body.price) {
-            return NextResponse.json(
-                { error: "Поля name, category та price є обов'язковими" },
-                { status: 400 }
-            )
+        const tour = await Tour.findByIdAndUpdate(id, body, {
+            new: true,
+            runValidators: true,
+        })
+        if (!tour) {
+            return Response.json({ error: 'Екскурсію не знайдено' }, { status: 404 })
         }
-
-        const updated = updateTour(id, body)
-
-        if (!updated) {
-            return NextResponse.json(
-                { error: 'Екскурсію не знайдено' },
-                { status: 404 }
-            )
-        }
-
-        return NextResponse.json(updated)
+        return Response.json(tour)
     } catch (error) {
-        return NextResponse.json(
-            { error: 'Невалідний JSON' },
-            { status: 400 }
-        )
+        if (error.name === 'ValidationError') {
+            const messages = Object.values(error.errors).map(err => err.message)
+            return Response.json({ errors: messages }, { status: 400 })
+        }
+        return Response.json({ error: 'Помилка сервера' }, { status: 500 })
     }
 }
 
-// DELETE /api/tours/[id] — видалення екскурсії
+// DELETE /api/tours/[id]
 export async function DELETE(request, { params }) {
+    await dbConnect()
     const { id } = await params
-    const deleted = deleteTour(id)
 
-    if (!deleted) {
-        return NextResponse.json(
-            { error: 'Екскурсію не знайдено' },
-            { status: 404 }
-        )
+    try {
+        const tour = await Tour.findByIdAndDelete(id)
+        if (!tour) {
+            return Response.json({ error: 'Екскурсію не знайдено' }, { status: 404 })
+        }
+        return Response.json({ message: `Екскурсію "${tour.name}" видалено` })
+    } catch (error) {
+        return Response.json({ error: 'Невалідний ID' }, { status: 400 })
     }
-
-    return NextResponse.json({
-        message: `Екскурсію "${deleted.name}" видалено`,
-        deleted,
-    })
 }

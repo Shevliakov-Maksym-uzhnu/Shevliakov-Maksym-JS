@@ -15,7 +15,7 @@ export default function ToursListPage() {
       const response = await fetch('/api/tours')
       if (!response.ok) throw new Error('Помилка завантаження')
       const data = await response.json()
-      setTours(data)
+      setTours(data.tours)  // ← this line
     } catch (err) {
       setError(err.message)
     } finally {
@@ -83,12 +83,12 @@ export default function ToursListPage() {
           </thead>
           <tbody className="divide-y divide-gray-200">
             {tours.map(tour => (
-              <tr key={tour.id} className="hover:bg-gray-50">
+              <tr key={tour._id} className="hover:bg-gray-50">
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-2">
                     <span>{tour.emoji}</span>
                     <Link
-                      href={`/dashboard/tours/${tour.id}`}
+                      href={`/dashboard/tours/${tour._id}`}
                       className="font-medium text-gray-900 hover:text-amber-700"
                     >
                       {tour.name}
@@ -104,13 +104,13 @@ export default function ToursListPage() {
                 </td>
                 <td className="px-6 py-4 flex gap-3">
                   <Link
-                    href={`/dashboard/tours/${tour.id}`}
+                    href={`/dashboard/tours/${tour._id}`}
                     className="text-amber-700 hover:underline text-sm"
                   >
                     Переглянути
                   </Link>
                   <button
-                    onClick={() => handleDelete(tour.id)}
+                    onClick={() => handleDelete(tour._id)}
                     className="text-red-600 hover:text-red-800 text-sm cursor-pointer"
                   >
                     Видалити

@@ -92,7 +92,8 @@ export default function TourDetailPage({ params }) {
             </div>
           ) : (
             <div className="flex gap-2">
-              <button className="bg-amber-700 text-white px-4 py-2 rounded hover:bg-amber-800 cursor-pointer">
+              <button onClick={() => router.push(`/dashboard/tours/${id}/edit`)}
+                className="bg-amber-700 text-white px-4 py-2 rounded hover:bg-amber-800 cursor-pointer">
                 Редагувати
               </button>
               <button
