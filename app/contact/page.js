@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Контакти",
-  description: "Зв'яжіться з кав'ярнею «Кофеїн»",
+  description: "Зв'яжіться з Музеєм/екскурсіями",
 };
 
 export default function ContactPage() {
@@ -23,7 +23,7 @@ export default function ContactPage() {
                   <span className="text-2xl">📍</span>
                   <div>
                     <p className="font-semibold text-white">Адреса</p>
-                    <p className="text-gray-600">вул. Хрещатик, 1, Київ</p>
+                    <p className="text-gray-600">вул. Волошина, Ужгород</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
