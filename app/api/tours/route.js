@@ -1,10 +1,8 @@
-// app/api/tours/route.js
 import dbConnect from '@/lib/db'
 import Tour from '@/lib/models/Tour'
+import { authorize } from '@/lib/authorize'
 
-// GET /api/tours
-// GET /api/tours?category=Екскурсія
-// GET /api/tours?search=музей
+// GET — публічний (без змін)
 export async function GET(request) {
     await dbConnect()
 
@@ -21,12 +19,14 @@ export async function GET(request) {
     }
 
     const tours = await Tour.find(filter).sort({ createdAt: -1 })
-
     return Response.json({ count: tours.length, tours })
 }
 
-// POST /api/tours
+// POST — тільки admin
 export async function POST(request) {
+    const { error } = await authorize('admin')
+    if (error) return error
+
     await dbConnect()
 
     try {

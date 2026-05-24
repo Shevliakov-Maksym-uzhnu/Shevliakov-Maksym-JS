@@ -1,8 +1,8 @@
-// app/api/tours/[id]/route.js
 import dbConnect from '@/lib/db'
 import Tour from '@/lib/models/Tour'
+import { authorize } from '@/lib/authorize'
 
-// GET /api/tours/[id]
+// GET — публічний
 export async function GET(request, { params }) {
     await dbConnect()
     const { id } = await params
@@ -13,19 +13,22 @@ export async function GET(request, { params }) {
             return Response.json({ error: 'Екскурсію не знайдено' }, { status: 404 })
         }
         return Response.json(tour)
-    } catch (error) {
+    } catch {
         return Response.json({ error: 'Невалідний ID' }, { status: 400 })
     }
 }
 
-// PUT /api/tours/[id]
+// PUT — тільки admin
 export async function PUT(request, { params }) {
+    const { error } = await authorize('admin')
+    if (error) return error
+
     await dbConnect()
     const { id } = await params
 
     try {
-        const body = await request.json()
-        const tour = await Tour.findByIdAndUpdate(id, body, {
+        const data = await request.json()
+        const tour = await Tour.findByIdAndUpdate(id, data, {
             new: true,
             runValidators: true,
         })
@@ -42,8 +45,11 @@ export async function PUT(request, { params }) {
     }
 }
 
-// DELETE /api/tours/[id]
+// DELETE — тільки admin
 export async function DELETE(request, { params }) {
+    const { error } = await authorize('admin')
+    if (error) return error
+
     await dbConnect()
     const { id } = await params
 
@@ -53,7 +59,7 @@ export async function DELETE(request, { params }) {
             return Response.json({ error: 'Екскурсію не знайдено' }, { status: 404 })
         }
         return Response.json({ message: `Екскурсію "${tour.name}" видалено` })
-    } catch (error) {
+    } catch {
         return Response.json({ error: 'Невалідний ID' }, { status: 400 })
     }
 }
