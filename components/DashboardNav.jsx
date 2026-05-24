@@ -12,6 +12,7 @@ export default function DashboardNav() {
     const links = [
         { href: '/dashboard', label: 'Огляд' },
         { href: '/dashboard/tours', label: 'Екскурсії' },
+        { href: '/dashboard/orders', label: 'Замовлення' },
         ...(isAdmin ? [{ href: '/dashboard/users', label: 'Користувачі' }] : []),
     ]
 
