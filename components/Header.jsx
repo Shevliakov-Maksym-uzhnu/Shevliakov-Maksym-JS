@@ -1,18 +1,19 @@
-// Компонент Header — навігація сайту
 'use client'
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useSession, signOut } from 'next-auth/react'
 
 const navLinks = [
-  { href: "/", label: "Головна" },
-  { href: "/menu", label: "Меню" },
-  { href: "/about", label: "Про нас" },
-  { href: "/contact", label: "Контакти" },
-  { href: "/dashboard", label: "Панель керування" },
-];
+  { href: '/', label: 'Головна' },
+  { href: '/menu', label: 'Меню' },       // ← замініть на ваші посилання
+  { href: '/about', label: 'Про нас' },
+  { href: '/contact', label: 'Контакти' },
+]
 
 export default function Header() {
-  const pathname = usePathname();
+  const pathname = usePathname()
+  const { data: session, status } = useSession()
 
   return (
     <header className="bg-amber-900 text-white py-4">
@@ -20,31 +21,52 @@ export default function Header() {
         <Link href="/" className="text-xl font-bold hover:text-amber-200 transition">
           Музей/екскурсії
         </Link>
-        <nav>
+
+        <nav className="flex items-center gap-6">
           <ul className="flex gap-6">
             {navLinks.map((link) => {
-              const isActive =
-                link.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(link.href);
-
+              const isActive = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href)
               return (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`transition ${isActive
-                        ? "text-amber-300 font-semibold"
-                        : "hover:text-amber-200"
-                      }`}
+                    className={`transition ${isActive ? 'text-amber-300 font-semibold' : 'hover:text-amber-200'}`}
                   >
                     {link.label}
                   </Link>
                 </li>
-              );
+              )
             })}
           </ul>
+
+          {/* Панель керування */}
+          <Link href="/dashboard" className="text-amber-300 font-semibold hover:text-white transition">
+            Панель керування
+          </Link>
+
+          {/* Блок автентифікації */}
+          {status === 'loading' ? (
+            <span className="text-amber-200 text-sm">...</span>
+          ) : session ? (
+            <div className="flex items-center gap-4">
+              <span className="text-amber-200 text-sm">{session.user.name}</span>
+              <button
+                onClick={() => signOut({ callbackUrl: '/' })}
+                className="bg-amber-700 hover:bg-amber-600 px-3 py-1 rounded text-sm transition"
+              >
+                Вийти
+              </button>
+            </div>
+          ) : (
+            <Link
+              href="/auth/login"
+              className="bg-amber-700 hover:bg-amber-600 px-4 py-2 rounded transition"
+            >
+              Увійти
+            </Link>
+          )}
         </nav>
       </div>
     </header>
-  );
+  )
 }

@@ -7,7 +7,7 @@ export const metadata = { title: "Dashboard" };
 export default async function DashboardPage() {
   await new Promise(resolve => setTimeout(resolve, 1000)); // ← artificial delay
 
-  const stats = getTourStats();
+  const stats = await getTourStats();
 
   return (
     <div>
