@@ -1,23 +1,24 @@
 import bcrypt from 'bcryptjs'
 import dbConnect from '@/lib/db'
 import User from '@/lib/models/User'
+import { registerSchema } from '@/lib/validations/user'
+import { stripHtml } from '@/lib/sanitize'
 
 export async function POST(request) {
     try {
-        const { name, email, password } = await request.json()
-
-        if (!name || !email || !password) {
-            return Response.json({ error: "Всі поля обов'язкові" }, { status: 400 })
-        }
-
-        if (password.length < 6) {
-            return Response.json(
-                { error: 'Пароль має містити щонайменше 6 символів' },
-                { status: 400 }
-            )
-        }
-
         await dbConnect()
+
+        const data = await request.json()
+
+        // Валідація через zod (замінює ручну if-перевірку)
+        const result = registerSchema.safeParse(data)
+        if (!result.success) {
+            const messages = result.error.errors.map(e => e.message)
+            return Response.json({ error: messages.join(', ') }, { status: 400 })
+        }
+
+        const { email, password } = result.data
+        const name = stripHtml(result.data.name) // санітизація імені
 
         const existingUser = await User.findOne({ email })
         if (existingUser) {
@@ -38,10 +39,12 @@ export async function POST(request) {
             },
             { status: 201 }
         )
-    } catch (error) {
-        if (error.name === 'ValidationError') {
-            const messages = Object.values(error.errors).map(err => err.message)
-            return Response.json({ error: messages.join(', ') }, { status: 400 })
+    } catch (err) {
+        if (err.code === 11000) {
+            return Response.json(
+                { error: 'Користувач з таким email вже існує' },
+                { status: 409 }
+            )
         }
         return Response.json({ error: 'Помилка сервера' }, { status: 500 })
     }
